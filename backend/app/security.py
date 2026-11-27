@@ -18,7 +18,7 @@ from starlette.responses import JSONResponse
 
 from .config import Settings, get_settings
 
-ROLES = ("clerk", "approver", "controller")
+ROLES = ("viewer", "clerk", "approver", "controller")  # viewer: read-only (e.g. the n8n digest workflows)
 
 
 class RateLimitMiddleware(BaseHTTPMiddleware):
@@ -74,7 +74,7 @@ class BodySizeLimitMiddleware(BaseHTTPMiddleware):
 @dataclass(frozen=True)
 class Actor:
     name: str | None  # None in demo mode: the name is taken from the request body
-    role: str  # demo | clerk | approver | controller
+    role: str  # demo | viewer | clerk | approver | controller
 
     @property
     def is_demo(self) -> bool:
@@ -86,7 +86,7 @@ def parse_keys(raw: str) -> list[tuple[str, str, str]]:
     for part in raw.split(","):
         bits = part.strip().split(":")
         if len(bits) != 3 or bits[1] not in ROLES or len(bits[2]) < 16 or not bits[0]:
-            raise ValueError("API_KEYS entries must look like name:role:key with role in clerk/approver/controller and a key of 16+ chars")
+            raise ValueError("API_KEYS entries must look like name:role:key with role in viewer/clerk/approver/controller and a key of 16+ chars")
         out.append((bits[0], bits[1], bits[2]))
     return out
 

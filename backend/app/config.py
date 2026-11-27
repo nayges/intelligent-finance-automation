@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     app_mode: Literal["demo", "production"] = "demo"
     database_url: str = "postgresql+psycopg://finance:finance_local_dev@localhost:5433/finance"
 
-    # Production identities: comma-separated "name:role:key" triples, role in {clerk, approver, controller}.
+    # Production identities: comma-separated "name:role:key" triples, role in {viewer, clerk, approver, controller}.
     # Example: API_KEYS="dana:clerk:<random>,omar:approver:<random>,lee:approver:<random>"
     api_keys: SecretStr | None = None
     webhook_secret: SecretStr | None = None  # for the n8n ingestion webhook (X-Webhook-Secret)

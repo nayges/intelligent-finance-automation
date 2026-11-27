@@ -1,0 +1,178 @@
+{
+  "machine": {
+    "python": "3.13.5",
+    "platform": "Linux-6.12.113+-x86_64-with-glibc2.41",
+    "cpu_count": 8
+  },
+  "tesseract": "tesseract 5.5.0",
+  "corpus": {
+    "documents": 48,
+    "fields": 432,
+    "accuracy": 0.9954,
+    "per_field": {
+      "invoice_number": 1.0,
+      "invoice_date": 1.0,
+      "due_date": 0.9792,
+      "po_number": 1.0,
+      "currency": 1.0,
+      "subtotal": 1.0,
+      "tax_amount": 1.0,
+      "total": 1.0,
+      "line_count": 0.9792
+    },
+    "median_ms_by_method": {
+      "image_ocr": 224.4,
+      "pdf_ocr": 871.8,
+      "pdf_text": 1.8,
+      "plain_text": 0.5
+    },
+    "errors": [
+      "INV024-fcl-clean.png:due_date expected 2026-11-03 got None",
+      "INV027-tws-clean.pdf:line_count expected 2 got 1"
+    ]
+  },
+  "variants": {
+    "seed_1": {
+      "documents": 48,
+      "fields": 432,
+      "accuracy": 0.9722,
+      "per_field": {
+        "invoice_number": 0.9167,
+        "invoice_date": 1.0,
+        "due_date": 0.9583,
+        "po_number": 1.0,
+        "currency": 1.0,
+        "subtotal": 0.9792,
+        "tax_amount": 1.0,
+        "total": 0.9583,
+        "line_count": 0.9375
+      },
+      "median_ms_by_method": {
+        "image_ocr": 275.3,
+        "pdf_ocr": 996.0,
+        "pdf_text": 1.7,
+        "plain_text": 0.3
+      },
+      "errors": [
+        "INV006-fcl-clean.png:invoice_number expected FCL20260105 got None",
+        "INV006-fcl-clean.png:total expected 2100.00 got None",
+        "INV012-fcl-clean.png:invoice_number expected FCL20260111 got None",
+        "INV012-fcl-clean.png:due_date expected 2026-11-11 got None",
+        "INV015-tws-clean.png:line_count expected 3 got 2",
+        "INV018-fcl-clean.pdf:invoice_number expected FCL20260117 got None",
+        "INV018-fcl-clean.pdf:due_date expected 2026-11-17 got None",
+        "INV018-fcl-clean.pdf:total expected 4260.00 got 8.00",
+        "INV018-fcl-clean.pdf:line_count expected 2 got 1",
+        "INV024-fcl-clean.png:invoice_number expected FCL20260123 got None",
+        "INV024-fcl-clean.png:line_count expected 2 got 1",
+        "INV027-tws-clean.pdf:subtotal expected 1410.00 got None"
+      ]
+    },
+    "seed_2": {
+      "documents": 48,
+      "fields": 432,
+      "accuracy": 0.9792,
+      "per_field": {
+        "invoice_number": 0.9583,
+        "invoice_date": 0.9583,
+        "due_date": 0.9792,
+        "po_number": 1.0,
+        "currency": 1.0,
+        "subtotal": 1.0,
+        "tax_amount": 1.0,
+        "total": 0.9792,
+        "line_count": 0.9375
+      },
+      "median_ms_by_method": {
+        "image_ocr": 213.0,
+        "pdf_ocr": 792.7,
+        "pdf_text": 1.7,
+        "plain_text": 0.3
+      },
+      "errors": [
+        "INV003-tws-clean.png:line_count expected 2 got 1",
+        "INV012-fcl-clean.png:invoice_number expected FCL20260111 got None",
+        "INV012-fcl-clean.png:line_count expected 2 got 1",
+        "INV015-tws-clean.png:invoice_date expected 2026-10-15 got None",
+        "INV015-tws-clean.png:line_count expected 3 got 2",
+        "INV024-fcl-clean.png:invoice_number expected FCL20260123 got None",
+        "INV027-tws-clean.pdf:invoice_date expected 2026-10-07 got None",
+        "INV027-tws-clean.pdf:due_date expected 2026-11-06 got None",
+        "INV027-tws-clean.pdf:total expected 420.00 got 8.00"
+      ]
+    },
+    "seed_3": {
+      "documents": 48,
+      "fields": 432,
+      "accuracy": 0.9722,
+      "per_field": {
+        "invoice_number": 0.9583,
+        "invoice_date": 0.9583,
+        "due_date": 0.9792,
+        "po_number": 1.0,
+        "currency": 1.0,
+        "subtotal": 0.9583,
+        "tax_amount": 0.9792,
+        "total": 0.9792,
+        "line_count": 0.9375
+      },
+      "median_ms_by_method": {
+        "image_ocr": 225.0,
+        "pdf_ocr": 845.8,
+        "pdf_text": 1.6,
+        "plain_text": 0.3
+      },
+      "errors": [
+        "INV006-fcl-clean.png:invoice_number expected FCL20260105 got None",
+        "INV006-fcl-clean.png:invoice_date expected 2026-10-06 got None",
+        "INV006-fcl-clean.png:due_date expected 2026-11-05 got None",
+        "INV009-tws-clean.pdf:subtotal expected 7100.00 got None",
+        "INV009-tws-clean.pdf:tax_amount expected 0.00 got None",
+        "INV009-tws-clean.pdf:line_count expected 2 got 1",
+        "INV012-fcl-clean.png:invoice_number expected FCL20260111 got None",
+        "INV015-tws-clean.png:line_count expected 2 got 1",
+        "INV018-fcl-clean.pdf:total expected 6690.00 got None",
+        "INV027-tws-clean.pdf:invoice_date expected 2026-10-07 got None",
+        "INV027-tws-clean.pdf:subtotal expected 1960.00 got 3.00",
+        "INV027-tws-clean.pdf:line_count expected 2 got 1"
+      ]
+    }
+  },
+  "api": {
+    "demo_load_50_invoices_s": 5.65,
+    "get_invoices_50_median_ms": 11.0,
+    "get_metrics_median_ms": 5.4,
+    "approve_median_ms": 6.1,
+    "export_10_invoices_ms": 27.2,
+    "evaluation": {
+      "field_accuracy_overall": 0.9958,
+      "match": {
+        "true_positive": 35,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "duplicates": {
+        "true_positive": 4,
+        "false_positive": 0,
+        "false_negative": 0
+      },
+      "unreadable": {
+        "true_positive": 2,
+        "false_positive": 0,
+        "false_negative": 0
+      },
+      "exception_rate": {
+        "observed": 0.46,
+        "expected_by_design": 0.44
+      },
+      "processing_ms_median_by_method": {
+        "image_ocr": 228.5,
+        "pdf_ocr": 908.8,
+        "pdf_text": 10.1,
+        "plain_text": 8.2
+      }
+    }
+  }
+}

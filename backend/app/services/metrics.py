@@ -4,6 +4,7 @@ Labour capacity is time that could be redirected, not cash savings; cash savings
 """
 from __future__ import annotations
 
+import math
 import statistics
 from collections import Counter
 from decimal import Decimal
@@ -68,7 +69,7 @@ def compute(db: Session, s: Settings) -> dict:
         "overridden_exceptions_by_code": dict(overridden),
         "touchless_rate": _pct(len(touchless), n),
         "processing_ms": {"median": round(statistics.median(times), 1) if times else None,
-                          "p95": round(times[max(0, int(len(times) * 0.95) - 1)], 1) if times else None,
+                          "p95": round(times[max(0, math.ceil(len(times) * 0.95) - 1)], 1) if times else None,
                           "max": round(times[-1], 1) if times else None, "n": len(times)},
         "amounts": {"awaiting_approval": sums(i for i in invoices if i.status in ("ready_for_approval", "partially_approved")),
                     "approved_not_exported": sums(i for i in invoices if i.status == "approved"),

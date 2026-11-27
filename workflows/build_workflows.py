@@ -1,7 +1,7 @@
 """Generates the importable n8n workflow JSON files in this folder (run: python workflows/build_workflows.py).
 
 Kept as code so node ids are stable and the three workflows stay consistent. Validated against a real
-n8n instance by workflows/live-check/run.sh (results in BENCHMARKS.md).
+n8n instance by workflows/live-check/run.sh (results in workflows/live-check/last-run.txt).
 """
 import json
 import uuid

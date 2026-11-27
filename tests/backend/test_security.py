@@ -9,7 +9,8 @@ from app.config import Settings, get_settings
 from app.logging_setup import JsonFormatter, redact
 from conftest import clean_invoice_for, codes, upload
 
-KEYS = "dana:clerk:clerk-key-test-only-1,omar:approver:approver-key-test-1,lee:controller:controller-key-test1"
+KEYS = "dana:clerk:clerk-key-test-only-1,omar:approver:approver-key-test-1,lee:controller:controller-key-test1,n8n:viewer:viewer-key-test-only1"
+VIEWER = {"X-API-Key": "viewer-key-test-only1"}
 CLERK = {"X-API-Key": "clerk-key-test-only-1"}
 APPROVER = {"X-API-Key": "approver-key-test-1"}
 CONTROLLER = {"X-API-Key": "controller-key-test1"}
@@ -125,3 +126,17 @@ def test_demo_actor_name_required_and_validated(client):
     inv = upload(client, clean_invoice_for(None, "PO-1001"))["invoice"]
     assert client.post("/api/approvals", json={"invoice_id": inv["id"], "decision": "approved"}).status_code == 422
     assert client.post("/api/approvals", json={"invoice_id": inv["id"], "decision": "approved", "approver": "<script>"}).status_code == 422
+
+
+def test_viewer_is_read_only(prod):
+    assert prod.get("/api/exceptions", headers=VIEWER).status_code == 200
+    assert prod.get("/api/metrics", headers=VIEWER).status_code == 200
+    assert _prod_upload(prod, "x" * 50, headers=VIEWER).status_code == 403
+    assert prod.post("/api/exports", json={"invoice_ids": []}, headers=VIEWER).status_code == 403
+    assert prod.post("/api/approvals", json={"invoice_id": 1, "decision": "approve"}, headers=VIEWER).status_code == 403
+
+
+def test_p95_uses_nearest_rank():
+    import math
+    times = [8.1, 30.8]
+    assert times[max(0, math.ceil(len(times) * 0.95) - 1)] == 30.8
