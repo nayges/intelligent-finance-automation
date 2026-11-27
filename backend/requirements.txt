@@ -1,0 +1,11 @@
+# Runtime dependencies (pinned; verified on Python 3.12 in CI and 3.13 locally)
+# System binaries used for OCR: tesseract-ocr (5.x) and poppler-utils (pdftoppm).
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+sqlalchemy==2.0.36
+alembic==1.14.0
+psycopg[binary]==3.2.3
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-multipart==0.0.20
+pypdf==5.1.0

@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest==8.3.4
+pytest-cov==6.0.0
+httpx==0.28.1
+# Only for regenerating the synthetic sample invoices (backend/scripts/generate_invoices.py)
+reportlab==4.2.5
+pillow==11.0.0

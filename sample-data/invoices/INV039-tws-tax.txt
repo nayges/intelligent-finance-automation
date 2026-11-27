@@ -1,0 +1,21 @@
+From: Tidewell Software LLC <invoices@tidewell-software.example>
+To: ap@northwind-flow.example
+Subject: Invoice TWS-T0310
+
+Hello Accounts Payable,
+
+Please find our invoice details below.
+
+Invoice number: TWS-T0310
+Invoice date: 06 October 2026
+Due: 05 November 2026
+Your PO: PO-1033
+
+- Premium support, monthly: qty 2, unit 350.00, total 700.00
+
+Subtotal: USD 700.00
+Sales tax (0%): USD 7.40
+Total due: USD 707.40
+
+Thank you,
+Tidewell Software LLC

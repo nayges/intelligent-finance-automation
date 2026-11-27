@@ -1,0 +1,979 @@
+{
+  "buyer": "Northwind Flow Inc. (fictional)",
+  "vendors": [
+    {
+      "code": "V-QOS",
+      "name": "Quillon Office Supply Inc.",
+      "country": "CA",
+      "region": "ON",
+      "currency": "CAD",
+      "tax_id": "812345671RT0001",
+      "gl_account": "6100",
+      "email": "billing@quillon-office.example"
+    },
+    {
+      "code": "V-BLL",
+      "name": "Brisklane Logistics Ltd.",
+      "country": "CA",
+      "region": "BC",
+      "currency": "CAD",
+      "tax_id": "823456782RT0001",
+      "gl_account": "6400",
+      "email": "ar@brisklane-logistics.example"
+    },
+    {
+      "code": "V-TWS",
+      "name": "Tidewell Software LLC",
+      "country": "US",
+      "region": "WA",
+      "currency": "USD",
+      "tax_id": "91-1234567",
+      "gl_account": "6500",
+      "email": "invoices@tidewell-software.example"
+    },
+    {
+      "code": "V-KFC",
+      "name": "Kestrelby Facilities Corp.",
+      "country": "CA",
+      "region": "AB",
+      "currency": "CAD",
+      "tax_id": "834567893RT0001",
+      "gl_account": "6200",
+      "email": "accounts@kestrelby-facilities.example"
+    },
+    {
+      "code": "V-MPD",
+      "name": "Marlowe Print & Design GmbH",
+      "country": "DE",
+      "region": "BE",
+      "currency": "EUR",
+      "tax_id": "DE123456789",
+      "gl_account": "6300",
+      "email": "rechnung@marlowe-print.example"
+    },
+    {
+      "code": "V-FCL",
+      "name": "Fennick Consulting Ltd",
+      "country": "GB",
+      "region": "LND",
+      "currency": "GBP",
+      "tax_id": "GB123456789",
+      "gl_account": "6600",
+      "email": "finance@fennick-consulting.example"
+    }
+  ],
+  "purchase_orders": [
+    {
+      "po_number": "PO-1001",
+      "vendor_code": "V-QOS",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Ergonomic chair",
+          "quantity": "3",
+          "unit_price": "312.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1002",
+      "vendor_code": "V-BLL",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Freight Vancouver-Toronto pallet",
+          "quantity": "4",
+          "unit_price": "640.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Fuel surcharge",
+          "quantity": "2",
+          "unit_price": "48.75"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1003",
+      "vendor_code": "V-TWS",
+      "currency": "USD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Workflow Cloud licence, monthly seat",
+          "quantity": "4",
+          "unit_price": "42.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Onboarding workshop",
+          "quantity": "1",
+          "unit_price": "1200.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1004",
+      "vendor_code": "V-KFC",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "After-hours security patrol",
+          "quantity": "1",
+          "unit_price": "380.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Office cleaning, monthly",
+          "quantity": "5",
+          "unit_price": "1450.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1005",
+      "vendor_code": "V-MPD",
+      "currency": "EUR",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Trade show banner 3x2m",
+          "quantity": "4",
+          "unit_price": "420.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Design hours",
+          "quantity": "5",
+          "unit_price": "85.00"
+        },
+        {
+          "line_no": 3,
+          "description": "Brochures A4, 1000 pcs",
+          "quantity": "5",
+          "unit_price": "615.50"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1006",
+      "vendor_code": "V-FCL",
+      "currency": "GBP",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Advisory hours",
+          "quantity": "5",
+          "unit_price": "175.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Process review workshop (day rate)",
+          "quantity": "1",
+          "unit_price": "1800.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1007",
+      "vendor_code": "V-QOS",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Toner cartridge TN-660",
+          "quantity": "4",
+          "unit_price": "89.50"
+        },
+        {
+          "line_no": 2,
+          "description": "Ergonomic chair",
+          "quantity": "3",
+          "unit_price": "312.00"
+        },
+        {
+          "line_no": 3,
+          "description": "Copy paper, case of 10 reams",
+          "quantity": "2",
+          "unit_price": "54.90"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1008",
+      "vendor_code": "V-BLL",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Liftgate delivery",
+          "quantity": "5",
+          "unit_price": "95.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Fuel surcharge",
+          "quantity": "2",
+          "unit_price": "48.75"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1009",
+      "vendor_code": "V-TWS",
+      "currency": "USD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Onboarding workshop",
+          "quantity": "5",
+          "unit_price": "1200.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Workflow Cloud licence, monthly seat",
+          "quantity": "5",
+          "unit_price": "42.00"
+        },
+        {
+          "line_no": 3,
+          "description": "Premium support, monthly",
+          "quantity": "1",
+          "unit_price": "350.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1010",
+      "vendor_code": "V-KFC",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Office cleaning, monthly",
+          "quantity": "3",
+          "unit_price": "1450.00"
+        },
+        {
+          "line_no": 2,
+          "description": "After-hours security patrol",
+          "quantity": "10",
+          "unit_price": "380.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1011",
+      "vendor_code": "V-MPD",
+      "currency": "EUR",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Brochures A4, 1000 pcs",
+          "quantity": "2",
+          "unit_price": "615.50"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1012",
+      "vendor_code": "V-FCL",
+      "currency": "GBP",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Process review workshop (day rate)",
+          "quantity": "1",
+          "unit_price": "1800.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1013",
+      "vendor_code": "V-QOS",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Ergonomic chair",
+          "quantity": "2",
+          "unit_price": "312.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1014",
+      "vendor_code": "V-BLL",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Fuel surcharge",
+          "quantity": "5",
+          "unit_price": "48.75"
+        },
+        {
+          "line_no": 2,
+          "description": "Liftgate delivery",
+          "quantity": "3",
+          "unit_price": "95.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1015",
+      "vendor_code": "V-TWS",
+      "currency": "USD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Workflow Cloud licence, monthly seat",
+          "quantity": "5",
+          "unit_price": "42.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Onboarding workshop",
+          "quantity": "3",
+          "unit_price": "1200.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1016",
+      "vendor_code": "V-KFC",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "HVAC filter replacement",
+          "quantity": "5",
+          "unit_price": "275.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1017",
+      "vendor_code": "V-MPD",
+      "currency": "EUR",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Design hours",
+          "quantity": "4",
+          "unit_price": "85.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Brochures A4, 1000 pcs",
+          "quantity": "2",
+          "unit_price": "615.50"
+        },
+        {
+          "line_no": 3,
+          "description": "Trade show banner 3x2m",
+          "quantity": "3",
+          "unit_price": "420.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1018",
+      "vendor_code": "V-FCL",
+      "currency": "GBP",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Process review workshop (day rate)",
+          "quantity": "3",
+          "unit_price": "1800.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1019",
+      "vendor_code": "V-QOS",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Ergonomic chair",
+          "quantity": "1",
+          "unit_price": "312.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1020",
+      "vendor_code": "V-BLL",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Freight Vancouver-Toronto pallet",
+          "quantity": "10",
+          "unit_price": "640.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1021",
+      "vendor_code": "V-TWS",
+      "currency": "USD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Onboarding workshop",
+          "quantity": "5",
+          "unit_price": "1200.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1022",
+      "vendor_code": "V-KFC",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "After-hours security patrol",
+          "quantity": "3",
+          "unit_price": "380.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Office cleaning, monthly",
+          "quantity": "4",
+          "unit_price": "1450.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1023",
+      "vendor_code": "V-MPD",
+      "currency": "EUR",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Trade show banner 3x2m",
+          "quantity": "1",
+          "unit_price": "420.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Brochures A4, 1000 pcs",
+          "quantity": "3",
+          "unit_price": "615.50"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1024",
+      "vendor_code": "V-FCL",
+      "currency": "GBP",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Process review workshop (day rate)",
+          "quantity": "4",
+          "unit_price": "1800.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Advisory hours",
+          "quantity": "3",
+          "unit_price": "175.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1025",
+      "vendor_code": "V-QOS",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Ergonomic chair",
+          "quantity": "4",
+          "unit_price": "312.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1026",
+      "vendor_code": "V-BLL",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Fuel surcharge",
+          "quantity": "1",
+          "unit_price": "48.75"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1027",
+      "vendor_code": "V-TWS",
+      "currency": "USD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Premium support, monthly",
+          "quantity": "10",
+          "unit_price": "350.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Workflow Cloud licence, monthly seat",
+          "quantity": "5",
+          "unit_price": "42.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1028",
+      "vendor_code": "V-KFC",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Office cleaning, monthly",
+          "quantity": "4",
+          "unit_price": "1450.00"
+        },
+        {
+          "line_no": 2,
+          "description": "HVAC filter replacement",
+          "quantity": "4",
+          "unit_price": "275.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1029",
+      "vendor_code": "V-MPD",
+      "currency": "EUR",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Design hours",
+          "quantity": "10",
+          "unit_price": "85.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Brochures A4, 1000 pcs",
+          "quantity": "4",
+          "unit_price": "615.50"
+        },
+        {
+          "line_no": 3,
+          "description": "Trade show banner 3x2m",
+          "quantity": "2",
+          "unit_price": "420.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1030",
+      "vendor_code": "V-FCL",
+      "currency": "GBP",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Advisory hours",
+          "quantity": "2",
+          "unit_price": "175.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1031",
+      "vendor_code": "V-QOS",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Toner cartridge TN-660",
+          "quantity": "5",
+          "unit_price": "89.50"
+        },
+        {
+          "line_no": 2,
+          "description": "Copy paper, case of 10 reams",
+          "quantity": "4",
+          "unit_price": "54.90"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1032",
+      "vendor_code": "V-BLL",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Freight Vancouver-Toronto pallet",
+          "quantity": "2",
+          "unit_price": "640.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1033",
+      "vendor_code": "V-TWS",
+      "currency": "USD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Premium support, monthly",
+          "quantity": "2",
+          "unit_price": "350.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1034",
+      "vendor_code": "V-KFC",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "HVAC filter replacement",
+          "quantity": "2",
+          "unit_price": "275.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Office cleaning, monthly",
+          "quantity": "5",
+          "unit_price": "1450.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1035",
+      "vendor_code": "V-MPD",
+      "currency": "EUR",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Brochures A4, 1000 pcs",
+          "quantity": "10",
+          "unit_price": "615.50"
+        },
+        {
+          "line_no": 2,
+          "description": "Design hours",
+          "quantity": "3",
+          "unit_price": "85.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1036",
+      "vendor_code": "V-FCL",
+      "currency": "GBP",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Process review workshop (day rate)",
+          "quantity": "5",
+          "unit_price": "1800.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Advisory hours",
+          "quantity": "5",
+          "unit_price": "175.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1037",
+      "vendor_code": "V-QOS",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Toner cartridge TN-660",
+          "quantity": "10",
+          "unit_price": "89.50"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1038",
+      "vendor_code": "V-BLL",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Freight Vancouver-Toronto pallet",
+          "quantity": "2",
+          "unit_price": "640.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Liftgate delivery",
+          "quantity": "2",
+          "unit_price": "95.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1039",
+      "vendor_code": "V-TWS",
+      "currency": "USD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Workflow Cloud licence, monthly seat",
+          "quantity": "4",
+          "unit_price": "42.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Onboarding workshop",
+          "quantity": "4",
+          "unit_price": "1200.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1040",
+      "vendor_code": "V-KFC",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "HVAC filter replacement",
+          "quantity": "10",
+          "unit_price": "275.00"
+        },
+        {
+          "line_no": 2,
+          "description": "After-hours security patrol",
+          "quantity": "3",
+          "unit_price": "380.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1041",
+      "vendor_code": "V-MPD",
+      "currency": "EUR",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Trade show banner 3x2m",
+          "quantity": "1",
+          "unit_price": "420.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Design hours",
+          "quantity": "1",
+          "unit_price": "85.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1042",
+      "vendor_code": "V-FCL",
+      "currency": "GBP",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Process review workshop (day rate)",
+          "quantity": "3",
+          "unit_price": "1800.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Advisory hours",
+          "quantity": "4",
+          "unit_price": "175.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1043",
+      "vendor_code": "V-QOS",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Whiteboard markers, box",
+          "quantity": "1",
+          "unit_price": "14.25"
+        },
+        {
+          "line_no": 2,
+          "description": "Copy paper, case of 10 reams",
+          "quantity": "10",
+          "unit_price": "54.90"
+        },
+        {
+          "line_no": 3,
+          "description": "Toner cartridge TN-660",
+          "quantity": "4",
+          "unit_price": "89.50"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1044",
+      "vendor_code": "V-BLL",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Freight Vancouver-Toronto pallet",
+          "quantity": "10",
+          "unit_price": "640.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Fuel surcharge",
+          "quantity": "2",
+          "unit_price": "48.75"
+        },
+        {
+          "line_no": 3,
+          "description": "Liftgate delivery",
+          "quantity": "2",
+          "unit_price": "95.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1045",
+      "vendor_code": "V-TWS",
+      "currency": "USD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Onboarding workshop",
+          "quantity": "1",
+          "unit_price": "1200.00"
+        },
+        {
+          "line_no": 2,
+          "description": "Premium support, monthly",
+          "quantity": "5",
+          "unit_price": "350.00"
+        },
+        {
+          "line_no": 3,
+          "description": "Workflow Cloud licence, monthly seat",
+          "quantity": "5",
+          "unit_price": "42.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1046",
+      "vendor_code": "V-KFC",
+      "currency": "CAD",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Office cleaning, monthly",
+          "quantity": "1",
+          "unit_price": "1450.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1047",
+      "vendor_code": "V-MPD",
+      "currency": "EUR",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Brochures A4, 1000 pcs",
+          "quantity": "5",
+          "unit_price": "615.50"
+        },
+        {
+          "line_no": 2,
+          "description": "Design hours",
+          "quantity": "2",
+          "unit_price": "85.00"
+        },
+        {
+          "line_no": 3,
+          "description": "Trade show banner 3x2m",
+          "quantity": "1",
+          "unit_price": "420.00"
+        }
+      ]
+    },
+    {
+      "po_number": "PO-1048",
+      "vendor_code": "V-FCL",
+      "currency": "GBP",
+      "issued_on": "2026-09-15",
+      "lines": [
+        {
+          "line_no": 1,
+          "description": "Process review workshop (day rate)",
+          "quantity": "10",
+          "unit_price": "1800.00"
+        }
+      ]
+    }
+  ]
+}

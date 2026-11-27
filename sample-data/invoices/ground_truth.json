@@ -1,0 +1,1871 @@
+{
+  "_note": "Synthetic. Fields are exactly what is printed on each document.",
+  "invoices": [
+    {
+      "file": "INV001-qos-clean.pdf",
+      "layout": "modern",
+      "fields": {
+        "vendor_name": "Quillon Office Supply Inc.",
+        "invoice_number": "QOS-20260100",
+        "invoice_date": "2026-10-01",
+        "due_date": "2026-10-31",
+        "po_number": "PO-1001",
+        "currency": "CAD",
+        "subtotal": "936.00",
+        "tax_label": "HST",
+        "tax_rate": "0.13",
+        "tax_amount": "121.68",
+        "total": "1057.68",
+        "lines": [
+          {
+            "description": "Ergonomic chair",
+            "quantity": "3",
+            "unit_price": "312.00",
+            "amount": "936.00"
+          }
+        ],
+        "line_items_sum": "936.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV002-bll-clean.pdf",
+      "layout": "classic",
+      "fields": {
+        "vendor_name": "Brisklane Logistics Ltd.",
+        "invoice_number": "BLL-20260101",
+        "invoice_date": "2026-10-02",
+        "due_date": "2026-11-01",
+        "po_number": "PO-1002",
+        "currency": "CAD",
+        "subtotal": "2657.50",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "132.88",
+        "total": "2790.38",
+        "lines": [
+          {
+            "description": "Freight Vancouver-Toronto pallet",
+            "quantity": "4",
+            "unit_price": "640.00",
+            "amount": "2560.00"
+          },
+          {
+            "description": "Fuel surcharge",
+            "quantity": "2",
+            "unit_price": "48.75",
+            "amount": "97.50"
+          }
+        ],
+        "line_items_sum": "2657.50"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV003-tws-clean.png",
+      "layout": "classic/scanned-png",
+      "fields": {
+        "vendor_name": "Tidewell Software LLC",
+        "invoice_number": "TWS-20260102",
+        "invoice_date": "2026-10-03",
+        "due_date": "2026-11-02",
+        "po_number": "PO-1003",
+        "currency": "USD",
+        "subtotal": "1368.00",
+        "tax_label": "Sales tax",
+        "tax_rate": "0",
+        "tax_amount": "0.00",
+        "total": "1368.00",
+        "lines": [
+          {
+            "description": "Workflow Cloud licence, monthly seat",
+            "quantity": "4",
+            "unit_price": "42.00",
+            "amount": "168.00"
+          },
+          {
+            "description": "Onboarding workshop",
+            "quantity": "1",
+            "unit_price": "1200.00",
+            "amount": "1200.00"
+          }
+        ],
+        "line_items_sum": "1368.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV004-kfc-clean.pdf",
+      "layout": "modern",
+      "fields": {
+        "vendor_name": "Kestrelby Facilities Corp.",
+        "invoice_number": "KFC-20260103",
+        "invoice_date": "2026-10-04",
+        "due_date": "2026-11-03",
+        "po_number": "PO-1004",
+        "currency": "CAD",
+        "subtotal": "7630.00",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "381.50",
+        "total": "8011.50",
+        "lines": [
+          {
+            "description": "After-hours security patrol",
+            "quantity": "1",
+            "unit_price": "380.00",
+            "amount": "380.00"
+          },
+          {
+            "description": "Office cleaning, monthly",
+            "quantity": "5",
+            "unit_price": "1450.00",
+            "amount": "7250.00"
+          }
+        ],
+        "line_items_sum": "7630.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV005-mpd-clean.pdf",
+      "layout": "eu",
+      "fields": {
+        "vendor_name": "Marlowe Print & Design GmbH",
+        "invoice_number": "MPD-20260104",
+        "invoice_date": "2026-10-05",
+        "due_date": "2026-11-04",
+        "po_number": "PO-1005",
+        "currency": "EUR",
+        "subtotal": "5182.50",
+        "tax_label": "MwSt",
+        "tax_rate": "0.19",
+        "tax_amount": "984.68",
+        "total": "6167.18",
+        "lines": [
+          {
+            "description": "Trade show banner 3x2m",
+            "quantity": "4",
+            "unit_price": "420.00",
+            "amount": "1680.00"
+          },
+          {
+            "description": "Design hours",
+            "quantity": "5",
+            "unit_price": "85.00",
+            "amount": "425.00"
+          },
+          {
+            "description": "Brochures A4, 1000 pcs",
+            "quantity": "5",
+            "unit_price": "615.50",
+            "amount": "3077.50"
+          }
+        ],
+        "line_items_sum": "5182.50"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV006-fcl-clean.png",
+      "layout": "classic/scanned-png",
+      "fields": {
+        "vendor_name": "Fennick Consulting Ltd",
+        "invoice_number": "FCL-20260105",
+        "invoice_date": "2026-10-06",
+        "due_date": "2026-11-05",
+        "po_number": "PO-1006",
+        "currency": "GBP",
+        "subtotal": "2675.00",
+        "tax_label": "VAT",
+        "tax_rate": "0.20",
+        "tax_amount": "535.00",
+        "total": "3210.00",
+        "lines": [
+          {
+            "description": "Advisory hours",
+            "quantity": "5",
+            "unit_price": "175.00",
+            "amount": "875.00"
+          },
+          {
+            "description": "Process review workshop (day rate)",
+            "quantity": "1",
+            "unit_price": "1800.00",
+            "amount": "1800.00"
+          }
+        ],
+        "line_items_sum": "2675.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV007-qos-clean.pdf",
+      "layout": "modern",
+      "fields": {
+        "vendor_name": "Quillon Office Supply Inc.",
+        "invoice_number": "QOS-20260106",
+        "invoice_date": "2026-10-07",
+        "due_date": "2026-11-06",
+        "po_number": "PO-1007",
+        "currency": "CAD",
+        "subtotal": "1403.80",
+        "tax_label": "HST",
+        "tax_rate": "0.13",
+        "tax_amount": "182.49",
+        "total": "1586.29",
+        "lines": [
+          {
+            "description": "Toner cartridge TN-660",
+            "quantity": "4",
+            "unit_price": "89.50",
+            "amount": "358.00"
+          },
+          {
+            "description": "Ergonomic chair",
+            "quantity": "3",
+            "unit_price": "312.00",
+            "amount": "936.00"
+          },
+          {
+            "description": "Copy paper, case of 10 reams",
+            "quantity": "2",
+            "unit_price": "54.90",
+            "amount": "109.80"
+          }
+        ],
+        "line_items_sum": "1403.80"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV008-bll-clean.pdf",
+      "layout": "classic",
+      "fields": {
+        "vendor_name": "Brisklane Logistics Ltd.",
+        "invoice_number": "BLL-20260107",
+        "invoice_date": "2026-10-08",
+        "due_date": "2026-11-07",
+        "po_number": "PO-1008",
+        "currency": "CAD",
+        "subtotal": "572.50",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "28.63",
+        "total": "601.13",
+        "lines": [
+          {
+            "description": "Liftgate delivery",
+            "quantity": "5",
+            "unit_price": "95.00",
+            "amount": "475.00"
+          },
+          {
+            "description": "Fuel surcharge",
+            "quantity": "2",
+            "unit_price": "48.75",
+            "amount": "97.50"
+          }
+        ],
+        "line_items_sum": "572.50"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV009-tws-clean.pdf",
+      "layout": "classic/scanned-pdf",
+      "fields": {
+        "vendor_name": "Tidewell Software LLC",
+        "invoice_number": "TWS-20260108",
+        "invoice_date": "2026-10-09",
+        "due_date": "2026-11-08",
+        "po_number": "PO-1009",
+        "currency": "USD",
+        "subtotal": "6560.00",
+        "tax_label": "Sales tax",
+        "tax_rate": "0",
+        "tax_amount": "0.00",
+        "total": "6560.00",
+        "lines": [
+          {
+            "description": "Onboarding workshop",
+            "quantity": "5",
+            "unit_price": "1200.00",
+            "amount": "6000.00"
+          },
+          {
+            "description": "Workflow Cloud licence, monthly seat",
+            "quantity": "5",
+            "unit_price": "42.00",
+            "amount": "210.00"
+          },
+          {
+            "description": "Premium support, monthly",
+            "quantity": "1",
+            "unit_price": "350.00",
+            "amount": "350.00"
+          }
+        ],
+        "line_items_sum": "6560.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV010-kfc-clean.pdf",
+      "layout": "modern",
+      "fields": {
+        "vendor_name": "Kestrelby Facilities Corp.",
+        "invoice_number": "KFC-20260109",
+        "invoice_date": "2026-10-10",
+        "due_date": "2026-11-09",
+        "po_number": "PO-1010",
+        "currency": "CAD",
+        "subtotal": "8150.00",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "407.50",
+        "total": "8557.50",
+        "lines": [
+          {
+            "description": "Office cleaning, monthly",
+            "quantity": "3",
+            "unit_price": "1450.00",
+            "amount": "4350.00"
+          },
+          {
+            "description": "After-hours security patrol",
+            "quantity": "10",
+            "unit_price": "380.00",
+            "amount": "3800.00"
+          }
+        ],
+        "line_items_sum": "8150.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV011-mpd-clean.pdf",
+      "layout": "eu",
+      "fields": {
+        "vendor_name": "Marlowe Print & Design GmbH",
+        "invoice_number": "MPD-20260110",
+        "invoice_date": "2026-10-11",
+        "due_date": "2026-11-10",
+        "po_number": "PO-1011",
+        "currency": "EUR",
+        "subtotal": "1231.00",
+        "tax_label": "MwSt",
+        "tax_rate": "0.19",
+        "tax_amount": "233.89",
+        "total": "1464.89",
+        "lines": [
+          {
+            "description": "Brochures A4, 1000 pcs",
+            "quantity": "2",
+            "unit_price": "615.50",
+            "amount": "1231.00"
+          }
+        ],
+        "line_items_sum": "1231.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV012-fcl-clean.png",
+      "layout": "classic/scanned-png",
+      "fields": {
+        "vendor_name": "Fennick Consulting Ltd",
+        "invoice_number": "FCL-20260111",
+        "invoice_date": "2026-10-12",
+        "due_date": "2026-11-11",
+        "po_number": "PO-1012",
+        "currency": "GBP",
+        "subtotal": "1800.00",
+        "tax_label": "VAT",
+        "tax_rate": "0.20",
+        "tax_amount": "360.00",
+        "total": "2160.00",
+        "lines": [
+          {
+            "description": "Process review workshop (day rate)",
+            "quantity": "1",
+            "unit_price": "1800.00",
+            "amount": "1800.00"
+          }
+        ],
+        "line_items_sum": "1800.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV013-qos-clean.pdf",
+      "layout": "modern",
+      "fields": {
+        "vendor_name": "Quillon Office Supply Inc.",
+        "invoice_number": "QOS-20260112",
+        "invoice_date": "2026-10-13",
+        "due_date": "2026-11-12",
+        "po_number": "PO-1013",
+        "currency": "CAD",
+        "subtotal": "624.00",
+        "tax_label": "HST",
+        "tax_rate": "0.13",
+        "tax_amount": "81.12",
+        "total": "705.12",
+        "lines": [
+          {
+            "description": "Ergonomic chair",
+            "quantity": "2",
+            "unit_price": "312.00",
+            "amount": "624.00"
+          }
+        ],
+        "line_items_sum": "624.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV014-bll-clean.pdf",
+      "layout": "classic",
+      "fields": {
+        "vendor_name": "Brisklane Logistics Ltd.",
+        "invoice_number": "BLL-20260113",
+        "invoice_date": "2026-10-14",
+        "due_date": "2026-11-13",
+        "po_number": "PO-1014",
+        "currency": "CAD",
+        "subtotal": "528.75",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "26.44",
+        "total": "555.19",
+        "lines": [
+          {
+            "description": "Fuel surcharge",
+            "quantity": "5",
+            "unit_price": "48.75",
+            "amount": "243.75"
+          },
+          {
+            "description": "Liftgate delivery",
+            "quantity": "3",
+            "unit_price": "95.00",
+            "amount": "285.00"
+          }
+        ],
+        "line_items_sum": "528.75"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV015-tws-clean.png",
+      "layout": "classic/scanned-png",
+      "fields": {
+        "vendor_name": "Tidewell Software LLC",
+        "invoice_number": "TWS-20260114",
+        "invoice_date": "2026-10-15",
+        "due_date": "2026-11-14",
+        "po_number": "PO-1015",
+        "currency": "USD",
+        "subtotal": "3810.00",
+        "tax_label": "Sales tax",
+        "tax_rate": "0",
+        "tax_amount": "0.00",
+        "total": "3810.00",
+        "lines": [
+          {
+            "description": "Workflow Cloud licence, monthly seat",
+            "quantity": "5",
+            "unit_price": "42.00",
+            "amount": "210.00"
+          },
+          {
+            "description": "Onboarding workshop",
+            "quantity": "3",
+            "unit_price": "1200.00",
+            "amount": "3600.00"
+          }
+        ],
+        "line_items_sum": "3810.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV016-kfc-clean.pdf",
+      "layout": "modern",
+      "fields": {
+        "vendor_name": "Kestrelby Facilities Corp.",
+        "invoice_number": "KFC-20260115",
+        "invoice_date": "2026-10-16",
+        "due_date": "2026-11-15",
+        "po_number": "PO-1016",
+        "currency": "CAD",
+        "subtotal": "1375.00",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "68.75",
+        "total": "1443.75",
+        "lines": [
+          {
+            "description": "HVAC filter replacement",
+            "quantity": "5",
+            "unit_price": "275.00",
+            "amount": "1375.00"
+          }
+        ],
+        "line_items_sum": "1375.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV017-mpd-clean.pdf",
+      "layout": "eu",
+      "fields": {
+        "vendor_name": "Marlowe Print & Design GmbH",
+        "invoice_number": "MPD-20260116",
+        "invoice_date": "2026-10-17",
+        "due_date": "2026-11-16",
+        "po_number": "PO-1017",
+        "currency": "EUR",
+        "subtotal": "2831.00",
+        "tax_label": "MwSt",
+        "tax_rate": "0.19",
+        "tax_amount": "537.89",
+        "total": "3368.89",
+        "lines": [
+          {
+            "description": "Design hours",
+            "quantity": "4",
+            "unit_price": "85.00",
+            "amount": "340.00"
+          },
+          {
+            "description": "Brochures A4, 1000 pcs",
+            "quantity": "2",
+            "unit_price": "615.50",
+            "amount": "1231.00"
+          },
+          {
+            "description": "Trade show banner 3x2m",
+            "quantity": "3",
+            "unit_price": "420.00",
+            "amount": "1260.00"
+          }
+        ],
+        "line_items_sum": "2831.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV018-fcl-clean.pdf",
+      "layout": "classic/scanned-pdf",
+      "fields": {
+        "vendor_name": "Fennick Consulting Ltd",
+        "invoice_number": "FCL-20260117",
+        "invoice_date": "2026-10-18",
+        "due_date": "2026-11-17",
+        "po_number": "PO-1018",
+        "currency": "GBP",
+        "subtotal": "5400.00",
+        "tax_label": "VAT",
+        "tax_rate": "0.20",
+        "tax_amount": "1080.00",
+        "total": "6480.00",
+        "lines": [
+          {
+            "description": "Process review workshop (day rate)",
+            "quantity": "3",
+            "unit_price": "1800.00",
+            "amount": "5400.00"
+          }
+        ],
+        "line_items_sum": "5400.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV019-qos-clean.pdf",
+      "layout": "modern",
+      "fields": {
+        "vendor_name": "Quillon Office Supply Inc.",
+        "invoice_number": "QOS-20260118",
+        "invoice_date": "2026-10-19",
+        "due_date": "2026-11-18",
+        "po_number": "PO-1019",
+        "currency": "CAD",
+        "subtotal": "312.00",
+        "tax_label": "HST",
+        "tax_rate": "0.13",
+        "tax_amount": "40.56",
+        "total": "352.56",
+        "lines": [
+          {
+            "description": "Ergonomic chair",
+            "quantity": "1",
+            "unit_price": "312.00",
+            "amount": "312.00"
+          }
+        ],
+        "line_items_sum": "312.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV020-bll-clean.pdf",
+      "layout": "classic",
+      "fields": {
+        "vendor_name": "Brisklane Logistics Ltd.",
+        "invoice_number": "BLL-20260119",
+        "invoice_date": "2026-10-20",
+        "due_date": "2026-11-19",
+        "po_number": "PO-1020",
+        "currency": "CAD",
+        "subtotal": "6400.00",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "320.00",
+        "total": "6720.00",
+        "lines": [
+          {
+            "description": "Freight Vancouver-Toronto pallet",
+            "quantity": "10",
+            "unit_price": "640.00",
+            "amount": "6400.00"
+          }
+        ],
+        "line_items_sum": "6400.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV021-tws-clean.png",
+      "layout": "classic/scanned-png",
+      "fields": {
+        "vendor_name": "Tidewell Software LLC",
+        "invoice_number": "TWS-20260120",
+        "invoice_date": "2026-10-01",
+        "due_date": "2026-10-31",
+        "po_number": "PO-1021",
+        "currency": "USD",
+        "subtotal": "6000.00",
+        "tax_label": "Sales tax",
+        "tax_rate": "0",
+        "tax_amount": "0.00",
+        "total": "6000.00",
+        "lines": [
+          {
+            "description": "Onboarding workshop",
+            "quantity": "5",
+            "unit_price": "1200.00",
+            "amount": "6000.00"
+          }
+        ],
+        "line_items_sum": "6000.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV022-kfc-clean.pdf",
+      "layout": "modern",
+      "fields": {
+        "vendor_name": "Kestrelby Facilities Corp.",
+        "invoice_number": "KFC-20260121",
+        "invoice_date": "2026-10-02",
+        "due_date": "2026-11-01",
+        "po_number": "PO-1022",
+        "currency": "CAD",
+        "subtotal": "6940.00",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "347.00",
+        "total": "7287.00",
+        "lines": [
+          {
+            "description": "After-hours security patrol",
+            "quantity": "3",
+            "unit_price": "380.00",
+            "amount": "1140.00"
+          },
+          {
+            "description": "Office cleaning, monthly",
+            "quantity": "4",
+            "unit_price": "1450.00",
+            "amount": "5800.00"
+          }
+        ],
+        "line_items_sum": "6940.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV023-mpd-clean.pdf",
+      "layout": "eu",
+      "fields": {
+        "vendor_name": "Marlowe Print & Design GmbH",
+        "invoice_number": "MPD-20260122",
+        "invoice_date": "2026-10-03",
+        "due_date": "2026-11-02",
+        "po_number": "PO-1023",
+        "currency": "EUR",
+        "subtotal": "2266.50",
+        "tax_label": "MwSt",
+        "tax_rate": "0.19",
+        "tax_amount": "430.64",
+        "total": "2697.14",
+        "lines": [
+          {
+            "description": "Trade show banner 3x2m",
+            "quantity": "1",
+            "unit_price": "420.00",
+            "amount": "420.00"
+          },
+          {
+            "description": "Brochures A4, 1000 pcs",
+            "quantity": "3",
+            "unit_price": "615.50",
+            "amount": "1846.50"
+          }
+        ],
+        "line_items_sum": "2266.50"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV024-fcl-clean.png",
+      "layout": "classic/scanned-png",
+      "fields": {
+        "vendor_name": "Fennick Consulting Ltd",
+        "invoice_number": "FCL-20260123",
+        "invoice_date": "2026-10-04",
+        "due_date": "2026-11-03",
+        "po_number": "PO-1024",
+        "currency": "GBP",
+        "subtotal": "7725.00",
+        "tax_label": "VAT",
+        "tax_rate": "0.20",
+        "tax_amount": "1545.00",
+        "total": "9270.00",
+        "lines": [
+          {
+            "description": "Process review workshop (day rate)",
+            "quantity": "4",
+            "unit_price": "1800.00",
+            "amount": "7200.00"
+          },
+          {
+            "description": "Advisory hours",
+            "quantity": "3",
+            "unit_price": "175.00",
+            "amount": "525.00"
+          }
+        ],
+        "line_items_sum": "7725.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV025-qos-clean.pdf",
+      "layout": "modern",
+      "fields": {
+        "vendor_name": "Quillon Office Supply Inc.",
+        "invoice_number": "QOS-20260124",
+        "invoice_date": "2026-10-05",
+        "due_date": "2026-11-04",
+        "po_number": "PO-1025",
+        "currency": "CAD",
+        "subtotal": "1248.00",
+        "tax_label": "HST",
+        "tax_rate": "0.13",
+        "tax_amount": "162.24",
+        "total": "1410.24",
+        "lines": [
+          {
+            "description": "Ergonomic chair",
+            "quantity": "4",
+            "unit_price": "312.00",
+            "amount": "1248.00"
+          }
+        ],
+        "line_items_sum": "1248.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV026-bll-clean.pdf",
+      "layout": "classic",
+      "fields": {
+        "vendor_name": "Brisklane Logistics Ltd.",
+        "invoice_number": "BLL-20260125",
+        "invoice_date": "2026-10-06",
+        "due_date": "2026-11-05",
+        "po_number": "PO-1026",
+        "currency": "CAD",
+        "subtotal": "48.75",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "2.44",
+        "total": "51.19",
+        "lines": [
+          {
+            "description": "Fuel surcharge",
+            "quantity": "1",
+            "unit_price": "48.75",
+            "amount": "48.75"
+          }
+        ],
+        "line_items_sum": "48.75"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV027-tws-clean.pdf",
+      "layout": "classic/scanned-pdf",
+      "fields": {
+        "vendor_name": "Tidewell Software LLC",
+        "invoice_number": "TWS-20260126",
+        "invoice_date": "2026-10-07",
+        "due_date": "2026-11-06",
+        "po_number": "PO-1027",
+        "currency": "USD",
+        "subtotal": "3710.00",
+        "tax_label": "Sales tax",
+        "tax_rate": "0",
+        "tax_amount": "0.00",
+        "total": "3710.00",
+        "lines": [
+          {
+            "description": "Premium support, monthly",
+            "quantity": "10",
+            "unit_price": "350.00",
+            "amount": "3500.00"
+          },
+          {
+            "description": "Workflow Cloud licence, monthly seat",
+            "quantity": "5",
+            "unit_price": "42.00",
+            "amount": "210.00"
+          }
+        ],
+        "line_items_sum": "3710.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV028-kfc-clean.png",
+      "layout": "modern/scanned-png",
+      "fields": {
+        "vendor_name": "Kestrelby Facilities Corp.",
+        "invoice_number": "KFC-20260127",
+        "invoice_date": "2026-10-08",
+        "due_date": "2026-11-07",
+        "po_number": "PO-1028",
+        "currency": "CAD",
+        "subtotal": "6900.00",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "345.00",
+        "total": "7245.00",
+        "lines": [
+          {
+            "description": "Office cleaning, monthly",
+            "quantity": "4",
+            "unit_price": "1450.00",
+            "amount": "5800.00"
+          },
+          {
+            "description": "HVAC filter replacement",
+            "quantity": "4",
+            "unit_price": "275.00",
+            "amount": "1100.00"
+          }
+        ],
+        "line_items_sum": "6900.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV029-qos-resent.pdf",
+      "layout": "identical copy",
+      "fields": {
+        "vendor_name": "Quillon Office Supply Inc.",
+        "invoice_number": "QOS-20260100",
+        "invoice_date": "2026-10-01",
+        "due_date": "2026-10-31",
+        "po_number": "PO-1001",
+        "currency": "CAD",
+        "subtotal": "936.00",
+        "tax_label": "HST",
+        "tax_rate": "0.13",
+        "tax_amount": "121.68",
+        "total": "1057.68",
+        "lines": [
+          {
+            "description": "Ergonomic chair",
+            "quantity": "3",
+            "unit_price": "312.00",
+            "amount": "936.00"
+          }
+        ],
+        "line_items_sum": "936.00"
+      },
+      "expected": {
+        "match_status": null,
+        "exceptions": [
+          "duplicate_file"
+        ],
+        "duplicate": true,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV030-kfc-resent.pdf",
+      "layout": "identical copy",
+      "fields": {
+        "vendor_name": "Kestrelby Facilities Corp.",
+        "invoice_number": "KFC-20260103",
+        "invoice_date": "2026-10-04",
+        "due_date": "2026-11-03",
+        "po_number": "PO-1004",
+        "currency": "CAD",
+        "subtotal": "7630.00",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "381.50",
+        "total": "8011.50",
+        "lines": [
+          {
+            "description": "After-hours security patrol",
+            "quantity": "1",
+            "unit_price": "380.00",
+            "amount": "380.00"
+          },
+          {
+            "description": "Office cleaning, monthly",
+            "quantity": "5",
+            "unit_price": "1450.00",
+            "amount": "7250.00"
+          }
+        ],
+        "line_items_sum": "7630.00"
+      },
+      "expected": {
+        "match_status": null,
+        "exceptions": [
+          "duplicate_file"
+        ],
+        "duplicate": true,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV031-bll-dup.pdf",
+      "layout": "modern",
+      "fields": {
+        "vendor_name": "Brisklane Logistics Ltd.",
+        "invoice_number": "BLL-20260101",
+        "invoice_date": "2026-10-02",
+        "due_date": "2026-11-01",
+        "po_number": "PO-1002",
+        "currency": "CAD",
+        "subtotal": "2657.50",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "132.88",
+        "total": "2790.38",
+        "lines": [
+          {
+            "description": "Freight Vancouver-Toronto pallet",
+            "quantity": "4",
+            "unit_price": "640.00",
+            "amount": "2560.00"
+          },
+          {
+            "description": "Fuel surcharge",
+            "quantity": "2",
+            "unit_price": "48.75",
+            "amount": "97.50"
+          }
+        ],
+        "line_items_sum": "2657.50"
+      },
+      "expected": {
+        "match_status": null,
+        "exceptions": [
+          "duplicate_invoice"
+        ],
+        "duplicate": true,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV032-qos-dup.pdf",
+      "layout": "classic",
+      "fields": {
+        "vendor_name": "Quillon Office Supply Inc.",
+        "invoice_number": "QOS-20260106",
+        "invoice_date": "2026-10-07",
+        "due_date": "2026-11-06",
+        "po_number": "PO-1007",
+        "currency": "CAD",
+        "subtotal": "1403.80",
+        "tax_label": "HST",
+        "tax_rate": "0.13",
+        "tax_amount": "182.49",
+        "total": "1586.29",
+        "lines": [
+          {
+            "description": "Toner cartridge TN-660",
+            "quantity": "4",
+            "unit_price": "89.50",
+            "amount": "358.00"
+          },
+          {
+            "description": "Ergonomic chair",
+            "quantity": "3",
+            "unit_price": "312.00",
+            "amount": "936.00"
+          },
+          {
+            "description": "Copy paper, case of 10 reams",
+            "quantity": "2",
+            "unit_price": "54.90",
+            "amount": "109.80"
+          }
+        ],
+        "line_items_sum": "1403.80"
+      },
+      "expected": {
+        "match_status": null,
+        "exceptions": [
+          "duplicate_invoice"
+        ],
+        "duplicate": true,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV033-mpd-price.pdf",
+      "layout": "eu",
+      "fields": {
+        "vendor_name": "Marlowe Print & Design GmbH",
+        "invoice_number": "MPD-P0771",
+        "invoice_date": "2026-10-22",
+        "due_date": "2026-11-21",
+        "po_number": "PO-1029",
+        "currency": "EUR",
+        "subtotal": "4484.16",
+        "tax_label": "MwSt",
+        "tax_rate": "0.19",
+        "tax_amount": "851.99",
+        "total": "5336.15",
+        "lines": [
+          {
+            "description": "Design hours",
+            "quantity": "10",
+            "unit_price": "91.80",
+            "amount": "918.00"
+          },
+          {
+            "description": "Brochures A4, 1000 pcs",
+            "quantity": "4",
+            "unit_price": "664.74",
+            "amount": "2658.96"
+          },
+          {
+            "description": "Trade show banner 3x2m",
+            "quantity": "2",
+            "unit_price": "453.60",
+            "amount": "907.20"
+          }
+        ],
+        "line_items_sum": "4484.16"
+      },
+      "expected": {
+        "match_status": "mismatch",
+        "exceptions": [
+          "po_price_variance"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV034-fcl-price.pdf",
+      "layout": "classic",
+      "fields": {
+        "vendor_name": "Fennick Consulting Ltd",
+        "invoice_number": "FCL-P1771",
+        "invoice_date": "2026-10-23",
+        "due_date": "2026-11-22",
+        "po_number": "PO-1030",
+        "currency": "GBP",
+        "subtotal": "378.00",
+        "tax_label": "VAT",
+        "tax_rate": "0.20",
+        "tax_amount": "75.60",
+        "total": "453.60",
+        "lines": [
+          {
+            "description": "Advisory hours",
+            "quantity": "2",
+            "unit_price": "189.00",
+            "amount": "378.00"
+          }
+        ],
+        "line_items_sum": "378.00"
+      },
+      "expected": {
+        "match_status": "mismatch",
+        "exceptions": [
+          "po_price_variance"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV035-fcl-price.png",
+      "layout": "modern/scanned-png",
+      "fields": {
+        "vendor_name": "Fennick Consulting Ltd",
+        "invoice_number": "FCL-P2771",
+        "invoice_date": "2026-10-24",
+        "due_date": "2026-11-23",
+        "po_number": "PO-1042",
+        "currency": "GBP",
+        "subtotal": "6405.00",
+        "tax_label": "VAT",
+        "tax_rate": "0.20",
+        "tax_amount": "1281.00",
+        "total": "7686.00",
+        "lines": [
+          {
+            "description": "Process review workshop (day rate)",
+            "quantity": "3",
+            "unit_price": "1890.00",
+            "amount": "5670.00"
+          },
+          {
+            "description": "Advisory hours",
+            "quantity": "4",
+            "unit_price": "183.75",
+            "amount": "735.00"
+          }
+        ],
+        "line_items_sum": "6405.00"
+      },
+      "expected": {
+        "match_status": "mismatch",
+        "exceptions": [
+          "po_price_variance"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV036-qos-qty.pdf",
+      "layout": "modern",
+      "fields": {
+        "vendor_name": "Quillon Office Supply Inc.",
+        "invoice_number": "QOS-Q0552",
+        "invoice_date": "2026-10-25",
+        "due_date": "2026-11-24",
+        "po_number": "PO-1031",
+        "currency": "CAD",
+        "subtotal": "1334.20",
+        "tax_label": "HST",
+        "tax_rate": "0.13",
+        "tax_amount": "173.45",
+        "total": "1507.65",
+        "lines": [
+          {
+            "description": "Toner cartridge TN-660",
+            "quantity": "10",
+            "unit_price": "89.50",
+            "amount": "895.00"
+          },
+          {
+            "description": "Copy paper, case of 10 reams",
+            "quantity": "8",
+            "unit_price": "54.90",
+            "amount": "439.20"
+          }
+        ],
+        "line_items_sum": "1334.20"
+      },
+      "expected": {
+        "match_status": "mismatch",
+        "exceptions": [
+          "po_quantity_exceeded"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV037-bll-qty.pdf",
+      "layout": "classic",
+      "fields": {
+        "vendor_name": "Brisklane Logistics Ltd.",
+        "invoice_number": "BLL-Q1552",
+        "invoice_date": "2026-10-26",
+        "due_date": "2026-11-25",
+        "po_number": "PO-1032",
+        "currency": "CAD",
+        "subtotal": "2560.00",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "128.00",
+        "total": "2688.00",
+        "lines": [
+          {
+            "description": "Freight Vancouver-Toronto pallet",
+            "quantity": "4",
+            "unit_price": "640.00",
+            "amount": "2560.00"
+          }
+        ],
+        "line_items_sum": "2560.00"
+      },
+      "expected": {
+        "match_status": "mismatch",
+        "exceptions": [
+          "po_quantity_exceeded"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV038-qos-nopo.pdf",
+      "layout": "modern",
+      "fields": {
+        "vendor_name": "Quillon Office Supply Inc.",
+        "invoice_number": "QOS-20269001",
+        "invoice_date": "2026-10-13",
+        "due_date": "2026-11-12",
+        "po_number": "PO-9999",
+        "currency": "CAD",
+        "subtotal": "164.70",
+        "tax_label": "HST",
+        "tax_rate": "0.13",
+        "tax_amount": "21.41",
+        "total": "186.11",
+        "lines": [
+          {
+            "description": "Copy paper, case of 10 reams",
+            "quantity": "3",
+            "unit_price": "54.90",
+            "amount": "164.70"
+          }
+        ],
+        "line_items_sum": "164.70"
+      },
+      "expected": {
+        "match_status": "no_po",
+        "exceptions": [
+          "po_not_found"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV039-tws-tax.txt",
+      "layout": "email",
+      "fields": {
+        "vendor_name": "Tidewell Software LLC",
+        "invoice_number": "TWS-T0310",
+        "invoice_date": "2026-10-06",
+        "due_date": "2026-11-05",
+        "po_number": "PO-1033",
+        "currency": "USD",
+        "subtotal": "700.00",
+        "tax_label": "Sales tax",
+        "tax_rate": "0",
+        "tax_amount": "7.40",
+        "total": "707.40",
+        "lines": [
+          {
+            "description": "Premium support, monthly",
+            "quantity": "2",
+            "unit_price": "350.00",
+            "amount": "700.00"
+          }
+        ],
+        "line_items_sum": "700.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [
+          "tax_mismatch"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV040-kfc-tax.pdf",
+      "layout": "modern",
+      "fields": {
+        "vendor_name": "Kestrelby Facilities Corp.",
+        "invoice_number": "KFC-T1310",
+        "invoice_date": "2026-10-07",
+        "due_date": "2026-11-06",
+        "po_number": "PO-1034",
+        "currency": "CAD",
+        "subtotal": "7800.00",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "397.40",
+        "total": "8197.40",
+        "lines": [
+          {
+            "description": "HVAC filter replacement",
+            "quantity": "2",
+            "unit_price": "275.00",
+            "amount": "550.00"
+          },
+          {
+            "description": "Office cleaning, monthly",
+            "quantity": "5",
+            "unit_price": "1450.00",
+            "amount": "7250.00"
+          }
+        ],
+        "line_items_sum": "7800.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [
+          "tax_mismatch"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV041-mpd-tax.pdf",
+      "layout": "eu",
+      "fields": {
+        "vendor_name": "Marlowe Print & Design GmbH",
+        "invoice_number": "MPD-T2310",
+        "invoice_date": "2026-10-08",
+        "due_date": "2026-11-07",
+        "po_number": "PO-1035",
+        "currency": "EUR",
+        "subtotal": "6410.00",
+        "tax_label": "MwSt",
+        "tax_rate": "0.19",
+        "tax_amount": "1225.30",
+        "total": "7635.30",
+        "lines": [
+          {
+            "description": "Brochures A4, 1000 pcs",
+            "quantity": "10",
+            "unit_price": "615.50",
+            "amount": "6155.00"
+          },
+          {
+            "description": "Design hours",
+            "quantity": "3",
+            "unit_price": "85.00",
+            "amount": "255.00"
+          }
+        ],
+        "line_items_sum": "6410.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [
+          "tax_mismatch"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV042-fcl-total.pdf",
+      "layout": "classic",
+      "fields": {
+        "vendor_name": "Fennick Consulting Ltd",
+        "invoice_number": "FCL-S0420",
+        "invoice_date": "2026-10-09",
+        "due_date": "2026-11-08",
+        "po_number": "PO-1036",
+        "currency": "GBP",
+        "subtotal": "9875.00",
+        "tax_label": "VAT",
+        "tax_rate": "0.20",
+        "tax_amount": "1975.00",
+        "total": "11950.00",
+        "lines": [
+          {
+            "description": "Process review workshop (day rate)",
+            "quantity": "5",
+            "unit_price": "1800.00",
+            "amount": "9000.00"
+          },
+          {
+            "description": "Advisory hours",
+            "quantity": "5",
+            "unit_price": "175.00",
+            "amount": "875.00"
+          }
+        ],
+        "line_items_sum": "9875.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [
+          "total_mismatch"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV043-qos-total.pdf",
+      "layout": "modern",
+      "fields": {
+        "vendor_name": "Quillon Office Supply Inc.",
+        "invoice_number": "QOS-S1420",
+        "invoice_date": "2026-10-10",
+        "due_date": "2026-11-09",
+        "po_number": "PO-1037",
+        "currency": "CAD",
+        "subtotal": "895.00",
+        "tax_label": "HST",
+        "tax_rate": "0.13",
+        "tax_amount": "116.35",
+        "total": "1111.35",
+        "lines": [
+          {
+            "description": "Toner cartridge TN-660",
+            "quantity": "10",
+            "unit_price": "89.50",
+            "amount": "895.00"
+          }
+        ],
+        "line_items_sum": "895.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [
+          "total_mismatch"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV044-bll-lines.pdf",
+      "layout": "classic",
+      "fields": {
+        "vendor_name": "Brisklane Logistics Ltd.",
+        "invoice_number": "BLL-L0130",
+        "invoice_date": "2026-10-10",
+        "due_date": "2026-11-09",
+        "po_number": "PO-1038",
+        "currency": "CAD",
+        "subtotal": "1470.00",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "73.50",
+        "total": "1543.50",
+        "lines": [
+          {
+            "description": "Freight Vancouver-Toronto pallet",
+            "quantity": "2",
+            "unit_price": "640.00",
+            "amount": "1290.00"
+          },
+          {
+            "description": "Liftgate delivery",
+            "quantity": "2",
+            "unit_price": "95.00",
+            "amount": "190.00"
+          }
+        ],
+        "line_items_sum": "1480.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [
+          "line_sum_mismatch"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV045-tws-ccy.pdf",
+      "layout": "classic",
+      "fields": {
+        "vendor_name": "Tidewell Software LLC",
+        "invoice_number": "TWS-C0001",
+        "invoice_date": "2026-10-11",
+        "due_date": "2026-11-10",
+        "po_number": "PO-1039",
+        "currency": "CAD",
+        "subtotal": "4968.00",
+        "tax_label": "Sales tax",
+        "tax_rate": "0",
+        "tax_amount": "0.00",
+        "total": "4968.00",
+        "lines": [
+          {
+            "description": "Workflow Cloud licence, monthly seat",
+            "quantity": "4",
+            "unit_price": "42.00",
+            "amount": "168.00"
+          },
+          {
+            "description": "Onboarding workshop",
+            "quantity": "4",
+            "unit_price": "1200.00",
+            "amount": "4800.00"
+          }
+        ],
+        "line_items_sum": "4968.00"
+      },
+      "expected": {
+        "match_status": "mismatch",
+        "exceptions": [
+          "currency_mismatch"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV046-kfc-ccy.pdf",
+      "layout": "classic",
+      "fields": {
+        "vendor_name": "Kestrelby Facilities Corp.",
+        "invoice_number": "KFC-C0002",
+        "invoice_date": "2026-10-12",
+        "due_date": "2026-11-11",
+        "po_number": "PO-1040",
+        "currency": "XAU",
+        "subtotal": "3890.00",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "194.50",
+        "total": "4084.50",
+        "lines": [
+          {
+            "description": "HVAC filter replacement",
+            "quantity": "10",
+            "unit_price": "275.00",
+            "amount": "2750.00"
+          },
+          {
+            "description": "After-hours security patrol",
+            "quantity": "3",
+            "unit_price": "380.00",
+            "amount": "1140.00"
+          }
+        ],
+        "line_items_sum": "3890.00"
+      },
+      "expected": {
+        "match_status": "mismatch",
+        "exceptions": [
+          "currency_invalid"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV047-qos-unreadable.png",
+      "layout": "modern/scanned-png",
+      "fields": {
+        "vendor_name": "Quillon Office Supply Inc.",
+        "invoice_number": "QOS-U0000",
+        "invoice_date": "2026-10-16",
+        "due_date": "2026-11-15",
+        "po_number": "PO-1001",
+        "currency": "CAD",
+        "subtotal": "936.00",
+        "tax_label": "HST",
+        "tax_rate": "0.13",
+        "tax_amount": "121.68",
+        "total": "1057.68",
+        "lines": [
+          {
+            "description": "Ergonomic chair",
+            "quantity": "3",
+            "unit_price": "312.00",
+            "amount": "936.00"
+          }
+        ],
+        "line_items_sum": "936.00"
+      },
+      "expected": {
+        "match_status": null,
+        "exceptions": [
+          "unreadable"
+        ],
+        "duplicate": false,
+        "readable": false
+      }
+    },
+    {
+      "file": "INV048-bll-unreadable.png",
+      "layout": "modern/scanned-png",
+      "fields": {
+        "vendor_name": "Brisklane Logistics Ltd.",
+        "invoice_number": "BLL-U1000",
+        "invoice_date": "2026-10-16",
+        "due_date": "2026-11-15",
+        "po_number": "PO-1002",
+        "currency": "CAD",
+        "subtotal": "2657.50",
+        "tax_label": "GST",
+        "tax_rate": "0.05",
+        "tax_amount": "132.88",
+        "total": "2790.38",
+        "lines": [
+          {
+            "description": "Freight Vancouver-Toronto pallet",
+            "quantity": "4",
+            "unit_price": "640.00",
+            "amount": "2560.00"
+          },
+          {
+            "description": "Fuel surcharge",
+            "quantity": "2",
+            "unit_price": "48.75",
+            "amount": "97.50"
+          }
+        ],
+        "line_items_sum": "2657.50"
+      },
+      "expected": {
+        "match_status": null,
+        "exceptions": [
+          "unreadable"
+        ],
+        "duplicate": false,
+        "readable": false
+      }
+    },
+    {
+      "file": "INV049-xnv-vendor.pdf",
+      "layout": "modern",
+      "fields": {
+        "vendor_name": "Zephyra Catering Co.",
+        "invoice_number": "ZC-5521",
+        "invoice_date": "2026-10-14",
+        "due_date": "2026-11-13",
+        "po_number": "PO-1003",
+        "currency": "CAD",
+        "subtotal": "480.00",
+        "tax_label": "HST",
+        "tax_rate": "0.13",
+        "tax_amount": "62.40",
+        "total": "542.40",
+        "lines": [
+          {
+            "description": "Team lunch catering",
+            "quantity": "1",
+            "unit_price": "480.00",
+            "amount": "480.00"
+          }
+        ],
+        "line_items_sum": "480.00"
+      },
+      "expected": {
+        "match_status": "mismatch",
+        "exceptions": [
+          "unknown_vendor"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    },
+    {
+      "file": "INV050-mpd-nonum.pdf",
+      "layout": "classic",
+      "fields": {
+        "vendor_name": "Marlowe Print & Design GmbH",
+        "invoice_number": "",
+        "invoice_date": "2026-10-15",
+        "due_date": "2026-11-14",
+        "po_number": "PO-1041",
+        "currency": "EUR",
+        "subtotal": "505.00",
+        "tax_label": "MwSt",
+        "tax_rate": "0.19",
+        "tax_amount": "95.95",
+        "total": "600.95",
+        "lines": [
+          {
+            "description": "Trade show banner 3x2m",
+            "quantity": "1",
+            "unit_price": "420.00",
+            "amount": "420.00"
+          },
+          {
+            "description": "Design hours",
+            "quantity": "1",
+            "unit_price": "85.00",
+            "amount": "85.00"
+          }
+        ],
+        "line_items_sum": "505.00"
+      },
+      "expected": {
+        "match_status": "matched",
+        "exceptions": [
+          "missing_invoice_number"
+        ],
+        "duplicate": false,
+        "readable": true
+      }
+    }
+  ]
+}
