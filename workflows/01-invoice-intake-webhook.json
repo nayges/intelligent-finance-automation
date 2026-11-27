@@ -1,0 +1,140 @@
+{
+  "name": "AP 1/3 - Invoice intake (e-mail attachment webhook)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Invoice intake\nConnect an IMAP/Gmail trigger (or any system) that POSTs the attachment as multipart `file` to this webhook, with the mail Message-ID in `X-Message-ID`. The API runs OCR, extraction, validation and PO matching; a repeated Message-ID returns the original invoice (idempotent). n8n never approves, exports or pays.\n\nNeeds: `FINANCE_API_URL`, Header Auth `X-Webhook-Secret`.",
+        "width": 460,
+        "height": 240
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -320
+      ],
+      "id": "30ed6784-f50c-54c4-8bd6-22481c9be4b9"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ap-invoice",
+        "responseMode": "responseNode",
+        "options": {
+          "binaryPropertyName": "data",
+          "rawBody": false
+        }
+      },
+      "name": "Invoice webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f2f2454f-e406-5b1b-96a7-18b41100224b",
+      "webhookId": "ap-invoice"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.FINANCE_API_URL }}/api/webhooks/invoices",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.headers['x-message-id'] || '' }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "={{ Object.keys($binary)[0] }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Forward document to AP API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "e0546243-4c8e-5966-acc2-c45d88a4609e",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_WEBHOOK_SECRET_CREDENTIAL_ID",
+          "name": "Finance webhook secret (X-Webhook-Secret)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: $json.statusCode, created: $json.body.created, invoice_id: $json.body.invoice && $json.body.invoice.id, invoice_status: $json.body.invoice && $json.body.invoice.status, exceptions: $json.body.invoice ? $json.body.invoice.exceptions.map(e => e.code) : [], detail: $json.body.detail }) }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode }}"
+        }
+      },
+      "name": "Respond with invoice status",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        0
+      ],
+      "id": "304ac9ca-b08d-54a0-9543-93376e28b926"
+    }
+  ],
+  "connections": {
+    "Invoice webhook": {
+      "main": [
+        [
+          {
+            "node": "Forward document to AP API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Forward document to AP API": {
+      "main": [
+        [
+          {
+            "node": "Respond with invoice status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "source": "intelligent-finance-automation"
+  }
+}

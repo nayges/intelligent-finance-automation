@@ -1,0 +1,216 @@
+{
+  "name": "AP 3/3 - Export-ready reminder",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Export-ready reminder\nFridays 15:00 (or via webhook) lists approved invoices that have not been exported yet, with exact per-currency totals (integer cents, no floats). It does not create the export: that stays a human controller action.\n\nNeeds: `FINANCE_API_URL`, Header Auth `X-API-Key`.",
+        "width": 460,
+        "height": 240
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -320
+      ],
+      "id": "3a55256d-b646-58da-955c-ad8c8bc273dd"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 15 * * 5"
+            }
+          ]
+        }
+      },
+      "name": "Fridays 15:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "id": "26a15494-edc6-5994-818b-86a502314b2c"
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "ap-export-reminder",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Reminder webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2983cd9e-58b5-579e-a690-b2efffa47aa0",
+      "webhookId": "ap-export-reminder"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.FINANCE_API_URL }}/api/invoices?status=approved&limit=500",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Get approved invoices",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        100
+      ],
+      "id": "9b4fb935-b16b-516d-9ad7-bb76609c59f2",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_API_KEY_CREDENTIAL_ID",
+          "name": "Finance API key (X-API-Key)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const page = $input.first().json.body;\nif (!page || !Array.isArray(page.items)) { return [{ json: { error: 'unexpected API response', status: $input.first().json.statusCode } }]; }\nconst totals = {};\nfor (const i of page.items) { const c = i.currency; const [w, f = '0'] = i.total.split('.'); const cents = BigInt(w) * 100n + BigInt(f.padEnd(2, '0').slice(0, 2));\n  totals[c] = (totals[c] || 0n) + cents; }\nconst fmt = {}; for (const [c, v] of Object.entries(totals)) fmt[c] = (v / 100n).toString() + '.' + (v % 100n).toString().padStart(2, '0');\nreturn [{ json: { generated_at: new Date().toISOString(), approved_not_exported: page.items.length, totals: fmt,\n  note: 'Reminder only. A controller must create the export in the app; this workflow never exports or pays.' } }];"
+      },
+      "name": "Summarise",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        100
+      ],
+      "id": "a1812eea-b6dd-5198-a704-8e585e448ec9"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $('Reminder webhook').isExecuted }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Called via webhook?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        720,
+        100
+      ],
+      "id": "a054e080-f690-5f08-9386-c245da54d12d"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "name": "Respond with reminder",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        0
+      ],
+      "id": "2ac349df-e62e-5359-9713-440b91601839"
+    }
+  ],
+  "connections": {
+    "Fridays 15:00": {
+      "main": [
+        [
+          {
+            "node": "Get approved invoices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reminder webhook": {
+      "main": [
+        [
+          {
+            "node": "Get approved invoices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get approved invoices": {
+      "main": [
+        [
+          {
+            "node": "Summarise",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarise": {
+      "main": [
+        [
+          {
+            "node": "Called via webhook?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Called via webhook?": {
+      "main": [
+        [
+          {
+            "node": "Respond with reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "source": "intelligent-finance-automation"
+  }
+}

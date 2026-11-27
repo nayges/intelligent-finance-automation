@@ -303,7 +303,7 @@ def demo_load(body: DemoLoadIn | None = None, s: Settings = Depends(get_settings
 
     who = (body.actor if body and body.actor else "Dana Clerk")
     load_master_data(db, s)
-    created = ingest_samples(db, s, uploaded_by=who)
+    created = ingest_samples(db, s, uploaded_by=who) if (body is None or body.include_invoices) else 0
     db.commit()
     return {"ingested": created, "invoices": db.scalar(select(func.count(Invoice.id)))}
 

@@ -1,0 +1,13 @@
+From: Kestrelby Facilities Corp. <accounts@kestrelby-facilities.example>
+Subject: Invoice KFC-E2E-0001
+
+Invoice number: KFC-E2E-0001
+Invoice date: 03 November 2026
+Due: 03 December 2026
+Your PO: PO-1046
+
+- Office cleaning, monthly: qty 1, unit 1,450.00, total 1,450.00
+
+Subtotal: CAD 1,450.00
+GST (5%): CAD 72.50
+Total due: CAD 1,522.50

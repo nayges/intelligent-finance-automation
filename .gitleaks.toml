@@ -1,0 +1,8 @@
+# Extend the default gitleaks rules; allow obvious test-only fixtures and documented local placeholders.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures and documented local-only placeholders"
+paths = ['''tests/backend/.*\.py''']
+regexes = ['''finance_local_dev''', '''finance_ci_only''', '''change-me-local-only''', '''not-needed-in-demo-mode''']

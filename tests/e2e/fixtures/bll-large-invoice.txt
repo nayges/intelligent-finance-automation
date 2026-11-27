@@ -1,0 +1,15 @@
+From: Brisklane Logistics Ltd. <ar@brisklane-logistics.example>
+Subject: Invoice BLL-E2E-0002
+
+Invoice number: BLL-E2E-0002
+Invoice date: 04 November 2026
+Due: 04 December 2026
+Your PO: PO-1044
+
+- Freight Vancouver-Toronto pallet: qty 10, unit 640.00, total 6,400.00
+- Fuel surcharge: qty 2, unit 48.75, total 97.50
+- Liftgate delivery: qty 2, unit 95.00, total 190.00
+
+Subtotal: CAD 6,687.50
+GST (5%): CAD 334.38
+Total due: CAD 7,021.88

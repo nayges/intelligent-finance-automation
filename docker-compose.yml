@@ -1,0 +1,65 @@
+# Local stack: PostgreSQL + FastAPI backend (with Tesseract) + React frontend (nginx), optional n8n.
+#   cp .env.example .env        # then set POSTGRES_PASSWORD
+#   docker compose up --build   # UI: http://localhost:8082  API docs: http://localhost:8120/docs
+#   docker compose exec backend python -m app.seed               # load the fictional master data + 50 synthetic invoices
+#   docker compose --profile automation up --build               # also starts n8n on :5679
+# All published ports bind to 127.0.0.1 so the unauthenticated demo is not exposed to the network.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-finance}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-finance}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-finance}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_MODE: ${APP_MODE:-demo}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-finance}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-finance}
+      API_KEYS: ${API_KEYS:-}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
+      SECOND_APPROVAL_THRESHOLD: ${SECOND_APPROVAL_THRESHOLD:-5000.00}
+      ALLOWED_CURRENCIES: ${ALLOWED_CURRENCIES:-CAD,USD,EUR,GBP}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8082}
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8120:8120"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:8082:8080"
+
+  n8n:
+    image: n8nio/n8n:1.123.102
+    profiles: ["automation"]
+    environment:
+      GENERIC_TIMEZONE: UTC
+      FINANCE_API_URL: http://backend:8120
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+    ports:
+      - "127.0.0.1:5679:5678"
+    volumes:
+      - n8ndata:/home/node/.n8n
+      - ./workflows:/workflows:ro
+
+volumes:
+  pgdata:
+  uploads:
+  n8ndata:

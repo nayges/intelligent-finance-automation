@@ -1,0 +1,216 @@
+{
+  "name": "AP 2/3 - Daily exception digest",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Exception digest\nWeekdays 08:30 (or via webhook) reads open exceptions and summarises blocking ones by type for the AP team.\n\nNeeds: `FINANCE_API_URL`, Header Auth `X-API-Key` (any role).",
+        "width": 460,
+        "height": 240
+      },
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -320
+      ],
+      "id": "36330106-a767-5047-8e4c-33c41a374e80"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 8 * * 1-5"
+            }
+          ]
+        }
+      },
+      "name": "Weekdays 08:30",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "id": "45ed939f-b263-5bf7-9720-9088419fec31"
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "ap-exception-digest",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Digest webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b923dc75-b63f-545d-8e6b-db38c23d5ffe",
+      "webhookId": "ap-exception-digest"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.FINANCE_API_URL }}/api/exceptions?status=open",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "name": "Get open exceptions",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        100
+      ],
+      "id": "bea61442-522c-50df-9fe1-4374c30c3ea1",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_API_KEY_CREDENTIAL_ID",
+          "name": "Finance API key (X-API-Key)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.first().json.body;\nif (!Array.isArray(rows)) { return [{ json: { error: 'unexpected API response', status: $input.first().json.statusCode } }]; }\nconst blocking = rows.filter(r => r.severity === 'blocking');\nconst byCode = {}; for (const r of blocking) byCode[r.code] = (byCode[r.code] || 0) + 1;\nconst oldest = blocking.map(r => r.created_at).sort()[0] || null;\nreturn [{ json: { generated_at: new Date().toISOString(), open: rows.length, blocking: blocking.length, by_code: byCode, oldest_open: oldest,\n  invoices: [...new Set(blocking.map(r => r.invoice_id))].sort((a, b) => a - b),\n  note: 'Digest for the AP team. Add a Slack/e-mail node to notify a person; vendors are never contacted.' } }];"
+      },
+      "name": "Build digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        100
+      ],
+      "id": "88333062-80c8-505b-8b64-5659f8fc2c00"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c0",
+              "leftValue": "={{ $('Digest webhook').isExecuted }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Called via webhook?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        720,
+        100
+      ],
+      "id": "f0cfee96-ff05-5ea9-a65b-5afd964ffeb5"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "name": "Respond with digest",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        0
+      ],
+      "id": "f9965693-3127-5a90-a0bd-7d9fbaaf9c09"
+    }
+  ],
+  "connections": {
+    "Weekdays 08:30": {
+      "main": [
+        [
+          {
+            "node": "Get open exceptions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Digest webhook": {
+      "main": [
+        [
+          {
+            "node": "Get open exceptions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get open exceptions": {
+      "main": [
+        [
+          {
+            "node": "Build digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build digest": {
+      "main": [
+        [
+          {
+            "node": "Called via webhook?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Called via webhook?": {
+      "main": [
+        [
+          {
+            "node": "Respond with digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "source": "intelligent-finance-automation"
+  }
+}

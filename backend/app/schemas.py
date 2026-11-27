@@ -238,6 +238,7 @@ class AuditOut(ORM):
 
 class DemoLoadIn(BaseModel):
     actor: str | None = Field(default="Dana Clerk", max_length=120)
+    include_invoices: bool = Field(default=True, description="False loads only the vendor/PO master data")
 
     @field_validator("actor")
     @classmethod

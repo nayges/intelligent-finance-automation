@@ -1,0 +1,18 @@
+# Run at 2026-11-27 00:38 EST against n8n CLI + local API (demo mode)
+1.123.102
+Successfully imported 2 credentials.
+Successfully imported 3 workflows.
+activated: 3/3
+PASS 1 attachment ingested -> 201
+PASS 1 invoice validated and matched
+PASS 1 same Message-ID is idempotent (created=false)
+PASS 1 same Message-ID returns the same invoice
+PASS 1 vendor re-sent the same file -> duplicate_file
+PASS 1 executable attachment rejected -> 415
+PASS 2 digest counts blocking exceptions
+PASS 2 digest groups by type
+PASS 3 nothing approved yet
+PASS 3 approved invoice listed
+PASS 3 exact total in cents
+PASS 3 reminder did not export anything
+RESULT: 12 passed, 0 failed

@@ -25,6 +25,7 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[2] / "sample-data"
 OUT = ROOT / "invoices"
+SEED = 20261127
 C = Decimal("0.01")
 
 VENDORS = [
@@ -127,7 +128,7 @@ def text_lines(inv, vendor, layout):
 
 
 def write_pdf(path: Path, lines, layout):
-    c = canvas.Canvas(str(path), pagesize=LETTER)
+    c = canvas.Canvas(str(path), pagesize=LETTER, invariant=1)  # invariant: byte-identical output per run
     w, h = LETTER
     y = h - 60
     for i, line in enumerate(lines):
@@ -166,7 +167,17 @@ def scan(pdf: Path, out: Path, rng, *, unreadable=False, as_pdf=False):
 
 
 def main():
-    rng = random.Random(20261127)
+    global ROOT, OUT
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, default=SEED, help="different seeds give different POs, quantities, noise and rotation")
+    ap.add_argument("--out", type=Path, default=None, help="output folder (default sample-data/); used for robustness variants")
+    args = ap.parse_args()
+    if args.out:
+        ROOT, OUT = args.out, args.out / "invoices"
+        ROOT.mkdir(parents=True, exist_ok=True)
+    rng = random.Random(args.seed)
     master = build_master(rng)
     (ROOT / "master_data.json").write_text(json.dumps(master, indent=2) + "\n", encoding="utf-8")
     vendors = {v["code"]: v for v in VENDORS}
