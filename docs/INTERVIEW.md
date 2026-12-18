@@ -1,7 +1,6 @@
 # Interview guide
 
-This project was built with an AI coding assistant under my direction (see [AI_ASSISTED_DEVELOPMENT.md](AI_ASSISTED_DEVELOPMENT.md)).
-I can explain the design and trade-offs below and walk through the code, but I should not claim I wrote every line myself.
+Design and trade-offs behind this project, with explanations for walking through the code.
 
 **Why rule-based extraction instead of an LLM or a document-AI service?**
 No API key or paid service is needed to run it, results are deterministic and testable, and — most importantly for
